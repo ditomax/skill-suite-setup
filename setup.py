@@ -285,12 +285,20 @@ def cmd_build(args):
 HOWTO_FOCUS = {
     "en": "**How to use this file:** open it in a text editor, copy the whole content, paste it into an approved AI chat window, type **start** underneath and send. The AI interviews you about your daily work and notes what the project must achieve and respect from your point of view; nothing is judged, nothing is dropped, every question can be skipped. At the end (about 45 minutes) it shows all your contributions as one block — copy it into your reply mail to {{contact}}. Please do not type customer names or other personal data into the chat.",
     "de": "**So verwenden Sie diese Datei:** Öffnen Sie sie mit einem Texteditor, kopieren Sie den gesamten Inhalt, fügen Sie ihn in ein freigegebenes KI-Chatfenster ein, schreiben Sie darunter **start** und senden Sie ab. Die KI führt ein Interview über Ihren Arbeitsalltag und notiert, was das Vorhaben aus Ihrer Sicht leisten und beachten muss; nichts wird bewertet, nichts verworfen, jede Frage kann ausgelassen werden. Am Ende (nach etwa 45 Minuten) zeigt sie alle Ihre Beiträge in einem Block — kopieren Sie diesen in Ihre Antwort-Mail an {{contact}}. Bitte geben Sie keine Kundennamen oder anderen personenbezogenen Daten in den Chat ein.",
+    "de-du": "**So verwendest du diese Datei:** Öffne sie mit einem Texteditor, kopiere den gesamten Inhalt, füge ihn in ein freigegebenes KI-Chatfenster ein, schreib darunter **start** und schick ab. Die KI führt ein Interview über deinen Arbeitsalltag und notiert, was das Vorhaben aus deiner Sicht leisten und beachten muss; nichts wird bewertet, nichts verworfen, jede Frage kann ausgelassen werden. Am Ende (nach etwa 45 Minuten) zeigt sie alle deine Beiträge in einem Block — kopiere diesen in deine Antwort-Mail an {{contact}}. Bitte gib keine Kundennamen oder anderen personenbezogenen Daten in den Chat ein.",
 }
 
 HOWTO = {
     "en": "**How to use this file:** open it in a text editor, copy the whole content, paste it into an approved AI chat window, type **start** underneath and send. The AI interviews you about your daily work and writes idea cards; nothing is judged, nothing is dropped. At the end (about 45 minutes) it shows all cards once more — copy them into your reply mail to {{contact}}. Please do not type customer names or other personal data into the chat.",
     "de": "**So verwenden Sie diese Datei:** Öffnen Sie sie mit einem Texteditor, kopieren Sie den gesamten Inhalt, fügen Sie ihn in ein freigegebenes KI-Chatfenster ein, schreiben Sie darunter **start** und senden Sie ab. Die KI führt ein Interview über Ihren Arbeitsalltag und schreibt Ideenkarten; nichts wird bewertet, nichts verworfen. Am Ende (nach etwa 45 Minuten) zeigt sie alle Karten noch einmal — kopieren Sie diese in Ihre Antwort-Mail an {{contact}}. Bitte geben Sie keine Kundennamen oder anderen personenbezogenen Daten in den Chat ein.",
+    "de-du": "**So verwendest du diese Datei:** Öffne sie mit einem Texteditor, kopiere den gesamten Inhalt, füge ihn in ein freigegebenes KI-Chatfenster ein, schreib darunter **start** und schick ab. Die KI führt ein Interview über deinen Arbeitsalltag und schreibt Ideenkarten; nichts wird bewertet, nichts verworfen. Am Ende (nach etwa 45 Minuten) zeigt sie alle Karten noch einmal — kopiere diese in deine Antwort-Mail an {{contact}}. Bitte gib keine Kundennamen oder anderen personenbezogenen Daten in den Chat ein.",
 }
+
+def howto_text(howto: dict, c: dict) -> str:
+    """The how-to line in the customer's language and address form (German du/Sie); falls back to the language, then English."""
+    lang, addr = str(c["language"]), str(c.get("address", "du")).lower()
+    text = howto.get(f"{lang}-{addr}") or howto.get(lang) or howto["en"]
+    return text.replace("{{contact}}", str(c.get("contact", "")))
 
 def tailored_questions(qfile: Path, qrows: list[dict]) -> str:
     """Render profile skip/add rows with the question text they refer to — the prompt file carries no QUESTIONS.md."""
@@ -362,7 +370,7 @@ def cmd_prompt(args):
            "profile_questions": tailored_questions(suites / "idea" / "QUESTIONS.md", qrows),
            "skill_body": body, "card_template": card,
            "address": {"sie": "formal (German: Sie)", "du": "informal (German: du)"}.get(str(c.get("address", "du")).lower(), str(c.get("address", "du"))),
-           "howto": howto.get(c["language"], howto["en"]).replace("{{contact}}", str(c.get("contact", "")))}
+           "howto": howto_text(howto, c)}
     out = Path(args.out).expanduser() if args.out else HERE / "dist"
     out.mkdir(parents=True, exist_ok=True)
     p = out / f"{c['name']}-{args.stage}-prompt.md"

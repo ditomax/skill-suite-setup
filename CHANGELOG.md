@@ -1,5 +1,13 @@
 # Changelog — skill-suite-setup
 
+## 0.1.23 — 2026-11-29
+Fixes to the idea-collect prompt file from the first customer tests (Mistral Le Chat, Gemini, two ChatGPT simulations):
+- The how-to line follows the customer's address form (German du or Sie).
+- Cards are shown without the file scaffolding (frontmatter, explanation, Variants / Imported / Notes sections).
+- The closing message ends with the copy hint, no further question.
+- What the person says is marked `[estimated]`; `[evidenced]` only with a named document.
+- The "card noted" line is fully in the person's language; the agent never quotes its own instructions.
+
 ## 0.1.22 — 2026-11-24
 - Compatibility row for idea 0.3.4 · maquette 0.7.3 · build 0.5.1 (build works without a local copy).
 
