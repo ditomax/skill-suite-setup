@@ -4,6 +4,7 @@ Version triples of the three skillsets that are known to work together, with the
 
 | setup | idea | maquette | build | H1 | H2 | tested | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1.25 | 0.3.4 | 0.8.0 | 0.6.0 | H1/2 · register/1 | H2/3 | — (not yet tested) | maquette: UI/UX light — checklist `ui-ux.md` (flow efficiency, states, three accessibility basics, short UX audit), step ceiling per slice (P10), variant check in design-3, UX audit in harden, open UX findings reach build as `cU` candidates in the brief; ships via `checklists/*.md` — same contracts |
 | 0.1.24 | 0.3.4 | 0.7.3 | 0.6.0 | H1/2 · register/1 | H2/3 | — (not yet tested) | build: UI/UX for products with a human UI — checklist `ui-ux.md` (flows with step ceilings, states per view, WCAG 2.2 AA, UX audit), new intake question I14, concept §4 guidance, accessibility check and UX audit in synthesis and rescue; ships via `checklists/*.md` — same contracts |
 | 0.1.22 | 0.3.4 | 0.7.3 | 0.5.1 | H1/2 · register/1 | H2/3 | — (not yet tested) | build: a third way to run — delivered as skills without a folder (marketplace, MCP server, repository link); suite files by suite-relative name, nothing cloned into the project; the `planning/` form is unchanged — same contracts |
 | 0.1.21 | 0.3.4 | 0.7.3 | 0.5.0 | H1/2 · register/1 | H2/3 | — (not yet tested) | setup: platform hint for Claude Code (CLI) in start.md — same skillsets and contracts as 0.1.20 |

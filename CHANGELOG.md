@@ -1,5 +1,8 @@
 # Changelog — skill-suite-setup
 
+## 0.1.25 — 2026-12-15
+- Compatibility row idea 0.3.4 · maquette 0.8.0 · build 0.6.0 (UI/UX checklist in maquette) — same contracts.
+
 ## 0.1.24 — 2026-12-15
 - Compatibility row idea 0.3.4 · maquette 0.7.3 · build 0.6.0 (UI/UX checklist in build) — same contracts.
 
