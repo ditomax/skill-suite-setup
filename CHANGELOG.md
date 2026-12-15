@@ -1,5 +1,8 @@
 # Changelog — skill-suite-setup
 
+## 0.1.24 — 2026-12-15
+- Compatibility row idea 0.3.4 · maquette 0.7.3 · build 0.6.0 (UI/UX checklist in build) — same contracts.
+
 ## 0.1.23 — 2026-11-29
 Fixes to the idea-collect prompt file from the first customer tests (Mistral Le Chat, Gemini, two ChatGPT simulations):
 - The how-to line follows the customer's address form (German du or Sie).
